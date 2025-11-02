@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Paws & Preferences</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+  <h1>Paws & Preferences</h1>
+
+  <div id="swipe-container">
+    <div id="next-card" class="card"></div>
+    <div id="current-card" class="card"></div>
+  </div>
+
+  <div id="buttons">
+    <button id="dislike-btn" aria-label="Dislike">❌</button>
+    <button id="like-btn" aria-label="Like">❤️</button>
+  </div>
+
+  <div id="summary" class="hidden">
+    <h2>You liked <span id="like-count"></span> cats!</h2>
+    <div id="liked-cats"></div>
+    <button id="restart-btn">Try Again</button>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>

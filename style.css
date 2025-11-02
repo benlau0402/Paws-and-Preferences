@@ -1,0 +1,226 @@
+body {
+  font-family: "Poppins", sans-serif;
+  background: #ffe6ed;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  user-select: none;
+  overflow-x: hidden;
+  margin: 0;
+  padding: 20px;
+}
+
+h1 {
+  color: #4e3aaf;
+  font-size: 2rem;
+  margin-top: 10px;
+  font-weight: 700;
+  letter-spacing: 1px;
+}
+
+#swipe-container {
+  position: relative;
+  width: 90vw;
+  max-width: 380px;
+  height: 60vh;
+  max-height: 480px;
+  margin-top: 30px;
+}
+
+.card {
+  position: absolute;
+  inset: 0;
+  border-radius: 28px;
+  overflow: hidden;
+  background: #f7f3ff;
+  box-shadow: 0 8px 25px rgba(78, 58, 175, 0.3);
+  transition: transform 0.3s ease-out;
+  touch-action: none;
+  backface-visibility: hidden;
+}
+
+.card img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  pointer-events: none;
+  border-radius: 28px;
+  display: block;
+}
+
+.hidden {
+  display: none !important;
+}
+
+.indicator {
+  position: absolute;
+  top: 25px;
+  padding: 10px 20px;
+  border-radius: 30px;
+  font-size: 22px;
+  font-weight: bold;
+  color: #ffe6ed;
+  opacity: 0;
+  z-index: 10;
+  pointer-events: none;
+  transition: opacity 0.25s ease, transform 0.2s ease;
+}
+
+.indicator.like {
+  right: 20px;
+  background-color: #4e3aaf;
+  transform: rotate(12deg);
+  box-shadow: 0 4px 10px rgba(78, 58, 175, 0.4);
+}
+
+.indicator.nope {
+  left: 20px;
+  background-color: #ff6b81;
+  transform: rotate(-12deg);
+  box-shadow: 0 4px 10px rgba(255, 107, 129, 0.4);
+}
+
+#buttons {
+  margin-top: 25px;
+  display: flex;
+  gap: 22px;
+  justify-content: center;
+}
+
+#buttons button {
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  font-size: 28px;
+  border: 2px solid #c5a8ff;
+  background: #f7f3ff;
+  color: #4e3aaf;
+  cursor: pointer;
+  box-shadow: 0 6px 14px rgba(78, 58, 175, 0.15);
+  transition: transform 0.2s, background 0.2s, box-shadow 0.2s;
+}
+
+#buttons button:hover {
+  transform: scale(1.12);
+  box-shadow: 0 8px 18px rgba(78, 58, 175, 0.25);
+}
+
+#dislike-btn:hover {
+  background: #ffc1cb;
+  color: #fff;
+  border-color: #ff6b81;
+}
+
+#like-btn:hover {
+  background: #d9c1ff;
+  color: #fff;
+  border-color: #4e3aaf;
+}
+
+/* 🌀 Swipe Animations */
+.animate-swipe-out-left {
+  animation: swipeOutLeft 0.5s forwards;
+}
+.animate-swipe-out-right {
+  animation: swipeOutRight 0.5s forwards;
+}
+
+@keyframes swipeOutLeft {
+  to {
+    transform: translateX(-400px) rotate(-25deg);
+    opacity: 0;
+  }
+}
+
+@keyframes swipeOutRight {
+  to {
+    transform: translateX(400px) rotate(25deg);
+    opacity: 0;
+  }
+}
+
+#summary {
+  margin-top: 45px;
+}
+
+#summary h2 {
+  color: #4e3aaf;
+  font-size: 1.6rem;
+  margin-bottom: 18px;
+}
+
+#liked-cats {
+  display: grid;
+  grid-template-columns: repeat(2, 120px);
+  gap: 12px;
+  justify-content: center;
+  margin-top: 15px;
+}
+
+#liked-cats img {
+  width: 100%;
+  height: 120px;
+  border-radius: 16px;
+  object-fit: cover;
+  border: 2px solid #c5a8ff;
+  background-color: #f7f3ff;
+  transition: transform 0.25s, box-shadow 0.25s;
+}
+
+#liked-cats img:hover {
+  transform: scale(1.05);
+  box-shadow: 0 6px 14px rgba(78, 58, 175, 0.25);
+}
+
+#restart-btn {
+  margin-top: 25px;
+  background: #4e3aaf;
+  color: #ffe6ed;
+  border: none;
+  padding: 12px 28px;
+  border-radius: 30px;
+  cursor: pointer;
+  font-size: 1rem;
+  letter-spacing: 0.5px;
+  box-shadow: 0 6px 14px rgba(78, 58, 175, 0.25);
+  transition: background 0.3s, transform 0.2s;
+}
+
+#restart-btn:hover {
+  background: #3729a0;
+  transform: scale(1.05);
+}
+
+@media (min-width: 768px) {
+  h1 {
+    font-size: 2.5rem;
+  }
+
+  #liked-cats {
+    grid-template-columns: repeat(3, 150px);
+  }
+
+  #buttons button {
+    width: 70px;
+    height: 70px;
+    font-size: 30px;
+  }
+}
+
+@media (min-width: 1024px) {
+  #swipe-container {
+    max-width: 420px;
+    max-height: 520px;
+  }
+
+  #liked-cats {
+    grid-template-columns: repeat(4, 150px);
+  }
+
+  #buttons button {
+    width: 75px;
+    height: 75px;
+    font-size: 32px;
+  }
+}
