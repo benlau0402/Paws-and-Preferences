@@ -1,13 +1,13 @@
 const container = document.getElementById("swipe-container");
 const currentCard = document.getElementById("current-card");
 const nextCard = document.getElementById("next-card");
-const likeBtn = document.getElementById("like-btn");
-const dislikeBtn = document.getElementById("dislike-btn");
+const likeBtn = document.getElementById("like-button");
+const dislikeBtn = document.getElementById("dislike-button");
 const buttonsContainer = document.getElementById("buttons");
 const summary = document.getElementById("summary");
 const likeCountEl = document.getElementById("like-count");
 const likedCatsDiv = document.getElementById("liked-cats");
-const restartBtn = document.getElementById("restart-btn");
+const restartBtn = document.getElementById("restart-button");
 
 let cats = [];
 let currentIndex = 0;
